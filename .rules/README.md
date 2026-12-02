@@ -56,6 +56,7 @@ Next.js/SWR; this repo uses Vite + TanStack Query).
 | `mongodb-schema-design` | designing or reviewing Mongoose schemas (embed vs reference, indexes) |
 | `edge-cases` (ours) | every feature or bugfix — mandatory, see rule 6 |
 | `vietnamese-comments` (ours) | after writing or changing any function — mandatory, see rule 5 |
+| `fpt-diagrams` (ours) | drawing context, use case, crow's foot ERD, main workflow and sequence diagrams in draw.io for the SRS/SDS |
 | `test-driven-development` | writing a feature or bugfix test-first |
 | `systematic-debugging` | any bug or failing test, before proposing a fix |
 
