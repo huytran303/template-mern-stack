@@ -3,7 +3,12 @@ import { DomainError } from "../../src/domain/errors.js";
 import type { User, UserRepository } from "../../src/domain/user.js";
 import { listUsers, registerUser } from "../../src/usecase/users.js";
 
-// Mirrors the Mongo adapter's contract: unique email, newest first, returns copies.
+/**
+ * Tạo `UserRepository` trong bộ nhớ cho unit test.
+ *
+ * Vì sao: mô phỏng hợp đồng của adapter Mongo — email duy nhất, mới nhất trước, lọc `search` không
+ * phân biệt hoa/thường, và trả về bản sao để test không sửa được dữ liệu bên trong.
+ */
 function inMemoryRepo(): UserRepository {
   const users: User[] = [];
   return {
@@ -72,13 +77,13 @@ describe("listUsers", () => {
     for (let i = 0; i < 3; i++) {
       await registerUser(repo, { email: `u${i}@example.com`, name: `U${i}` });
     }
-    const page = await listUsers(repo); // defaults: limit 20, offset 0
+    const page = await listUsers(repo); // mặc định: `limit` 20, `offset` 0
     expect(page.items).toHaveLength(3);
     expect(page.total).toBe(3);
-    expect((await listUsers(repo, { limit: "2" })).items).toHaveLength(2); // query strings coerce
+    expect((await listUsers(repo, { limit: "2" })).items).toHaveLength(2); // query string được ép sang số
     const offsetPage = await listUsers(repo, { limit: "2", offset: "2" });
-    expect(offsetPage.items).toHaveLength(1); // last page
-    expect(offsetPage.total).toBe(3); // total ignores paging
+    expect(offsetPage.items).toHaveLength(1); // trang cuối
+    expect(offsetPage.total).toBe(3); // `total` không phụ thuộc phân trang
     await expect(listUsers(repo, { limit: "0" })).rejects.toThrow(DomainError);
     await expect(listUsers(repo, { limit: "101" })).rejects.toThrow("limit must be 1-100");
     await expect(listUsers(repo, { offset: "-1" })).rejects.toThrow("offset must be 0-10000");
@@ -90,7 +95,7 @@ describe("listUsers", () => {
     await registerUser(repo, { email: "bob@test.dev", name: "Bob" });
     expect((await listUsers(repo, { search: "ANA" })).items).toHaveLength(1);
     expect((await listUsers(repo, { search: "test.dev" })).items).toHaveLength(1);
-    expect((await listUsers(repo, { search: "  " })).items).toHaveLength(2); // trims to empty → no filter
+    expect((await listUsers(repo, { search: "  " })).items).toHaveLength(2); // trim thành chuỗi rỗng → không lọc
     await expect(listUsers(repo, { search: "x".repeat(101) })).rejects.toThrow("search too long");
   });
 });

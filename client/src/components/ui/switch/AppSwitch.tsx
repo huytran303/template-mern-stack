@@ -7,6 +7,7 @@ interface AppSwitchProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "
   onChange: (checked: boolean) => void;
 }
 
+/** Công tắc bật/tắt (`role="switch"`) dựng trên `<button>`; dùng cho lựa chọn có hai trạng thái. */
 export function AppSwitch({ checked, onChange, className, ...props }: AppSwitchProps) {
   return (
     <button

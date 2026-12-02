@@ -7,6 +7,11 @@ interface AppTableColumnToggleProps<T extends RowData> {
   label: string;
 }
 
+/**
+ * Hiển thị menu thả xuống (`<details>`) để ẩn/hiện các cột cho phép ẩn của table.
+ *
+ * Nhãn mỗi cột lấy từ `header` nếu là chuỗi, nếu không thì dùng `column.id`.
+ */
 export function AppTableColumnToggle<T extends RowData>({
   table,
   label,

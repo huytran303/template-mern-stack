@@ -1,4 +1,5 @@
-// Rebuilds a demo database in one command: npm run seed (constitution: Demo readiness)
+// Nạp dữ liệu demo bằng một lệnh: `npm run seed` — chỉ thêm người dùng demo còn thiếu, chạy lại
+// nhiều lần vẫn an toàn (constitution: Demo readiness).
 import mongoose from "mongoose";
 import { newUser } from "../../domain/user.js";
 import { loadConfig } from "../config/index.js";
@@ -22,6 +23,6 @@ for (const input of demo) {
   }
 }
 
-// Never log MONGO_URI — it can carry credentials (SEC-04).
+// Không bao giờ log `MONGO_URI` — nó có thể chứa thông tin đăng nhập (SEC-04).
 console.log(`seeded ${seeded} of ${demo.length} demo users`);
 await mongoose.disconnect();

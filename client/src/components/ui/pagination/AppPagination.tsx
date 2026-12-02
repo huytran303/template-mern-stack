@@ -2,16 +2,21 @@ import { AppButton } from "@/components/ui/button/AppButton";
 import { cn } from "@/utils/cn";
 
 interface AppPaginationProps {
-  /** Zero-based current page. */
+  /** Trang hiện tại, đánh số từ 0. */
   pageIndex: number;
   pageCount: number;
   onPageChange: (pageIndex: number) => void;
-  /** Localized aria-labels — the buttons themselves show ‹ / ›. */
+  /** `aria-label` đã bản địa hoá — bản thân các nút chỉ hiển thị ‹ / ›. */
   prevLabel: string;
   nextLabel: string;
   className?: string;
 }
 
+/**
+ * Hiển thị nút trang trước/sau kèm "trang hiện tại / tổng số trang".
+ *
+ * `pageCount` bằng 0 → vẫn hiển thị `1 / 1` và khoá cả hai nút.
+ */
 export function AppPagination({
   pageIndex,
   pageCount,

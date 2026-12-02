@@ -20,7 +20,7 @@ export default tseslint.config(
     plugins: { "react-hooks": reactHooks },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      // Colors live as tokens in client/src/index.css only — reference them via var(--…).
+      // Màu chỉ được khai báo dưới dạng token trong `client/src/index.css` — tham chiếu qua `var(--…)`.
       "no-restricted-syntax": [
         "error",
         {
@@ -39,7 +39,7 @@ export default tseslint.config(
           message:
             "No template literals in className. Use cn(base, { override: condition }) — default class + conditional override only.",
         },
-        // cursor: pointer comes from a global rule in client/src/index.css (button, a[href], [role="button"]).
+        // `cursor: pointer` đến từ một rule global trong `client/src/index.css` (`button`, `a[href]`, `[role="button"]`).
         {
           selector:
             "JSXAttribute[name.name='className'] Literal[value=/(^|\\s)cursor-pointer(\\s|$)/]",

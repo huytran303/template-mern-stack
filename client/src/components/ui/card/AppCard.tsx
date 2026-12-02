@@ -8,6 +8,7 @@ interface AppCardProps {
   href?: string;
 }
 
+/** Khung thẻ có viền; truyền `href` thì render thành liên kết `<a>`, nếu không thì là `<div>`. */
 export function AppCard({ children, className, href }: AppCardProps) {
   const cardClassName = cn("rounded border border-border-app p-4", className);
 

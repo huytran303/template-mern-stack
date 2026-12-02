@@ -2,16 +2,24 @@ export interface User {
   id: string;
   email: string;
   name: string;
-  /** ISO timestamp — Dates serialize to strings in JSON. */
+  /** Mốc thời gian ISO — `Date` được serialize thành chuỗi trong JSON. */
   createdAt: string;
 }
 
 export interface UserPage {
   items: User[];
-  /** Total matches across all pages — drives the table's page count. */
+  /** Tổng số bản ghi khớp trên mọi trang — quyết định số trang của table. */
   total: number;
 }
 
+/**
+ * Gọi `GET /api/v1/users` và trả về một trang người dùng.
+ *
+ * Tham số rỗng hoặc bằng 0 không được gửi lên — server dùng giá trị mặc định.
+ *
+ * @param signal - Để React Query huỷ request khi query không còn cần.
+ * @throws `Error` với message `HTTP <status>` nếu response không thành công.
+ */
 export async function fetchUsers({
   search,
   limit,
@@ -34,6 +42,12 @@ export async function fetchUsers({
   return body.data;
 }
 
+/**
+ * Gọi `POST /api/v1/users` để tạo người dùng.
+ *
+ * @throws `Error` mang `message` từ error envelope của server; message rỗng nếu body không phải
+ * JSON hoặc không có `message`.
+ */
 export async function createUser(input: { email: string; name: string }): Promise<User> {
   const res = await fetch("/api/v1/users", {
     method: "POST",
@@ -41,7 +55,7 @@ export async function createUser(input: { email: string; name: string }): Promis
     body: JSON.stringify(input),
   });
   if (!res.ok) {
-    // Error bodies aren't always JSON (proxy errors, HTML 404s) — don't let .json() throw.
+    // Body lỗi không phải lúc nào cũng là JSON (lỗi proxy, trang 404 HTML) — không để `.json()` ném lỗi.
     const body = (await res.json().catch(() => null)) as { message?: string } | null;
     throw new Error(body?.message ?? "");
   }

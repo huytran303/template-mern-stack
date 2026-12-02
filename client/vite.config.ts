@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 
-// Proxy target follows PORT from the root .env — same source of truth as the server.
+// Proxy target theo `PORT` trong `.env` ở thư mục gốc — cùng nguồn sự thật với server.
 export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   resolve: {
