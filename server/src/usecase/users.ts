@@ -1,4 +1,10 @@
-import { newListQuery, newUser, type User, type UserPage, type UserRepository } from "../domain/user.js";
+import {
+  newListQuery,
+  newUser,
+  type User,
+  type UserPage,
+  type UserRepository,
+} from "../domain/user.js";
 
 export async function registerUser(repo: UserRepository, input: unknown): Promise<User> {
   const user = newUser(input);

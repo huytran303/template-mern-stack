@@ -2,8 +2,10 @@ import { type SelectHTMLAttributes } from "react";
 
 import { cn } from "@/utils/cn";
 
-interface AppTableLimitSelectProps
-  extends Omit<SelectHTMLAttributes<HTMLSelectElement>, "onChange" | "value"> {
+interface AppTableLimitSelectProps extends Omit<
+  SelectHTMLAttributes<HTMLSelectElement>,
+  "onChange" | "value"
+> {
   value: number;
   onChange: (limit: number) => void;
   /** Localized label rendered before the select. */

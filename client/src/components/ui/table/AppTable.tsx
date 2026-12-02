@@ -49,7 +49,9 @@ export function AppTable<T extends RowData>({ table, emptyMessage, loading }: Ap
                 return (
                   <th
                     key={header.id}
-                    aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}
+                    aria-sort={
+                      sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined
+                    }
                     className="px-3 py-2 text-left font-medium text-muted-app"
                   >
                     {header.isPlaceholder ? null : header.column.getCanSort() ? (

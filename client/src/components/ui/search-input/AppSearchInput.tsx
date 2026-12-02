@@ -2,7 +2,10 @@ import { useEffect, useState, type InputHTMLAttributes } from "react";
 
 import { AppInput } from "@/components/ui/input/AppInput";
 
-interface AppSearchInputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "value" | "onChange" | "type"> {
+interface AppSearchInputProps extends Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "value" | "onChange" | "type"
+> {
   /** Called with the trimmed value, debounced. Must be referentially stable (e.g. a useState setter). */
   onSearch: (value: string) => void;
   delayMs?: number;
@@ -16,5 +19,7 @@ export function AppSearchInput({ onSearch, delayMs = 300, ...props }: AppSearchI
     return () => clearTimeout(id);
   }, [value, delayMs, onSearch]);
 
-  return <AppInput type="search" value={value} onChange={(e) => setValue(e.target.value)} {...props} />;
+  return (
+    <AppInput type="search" value={value} onChange={(e) => setValue(e.target.value)} {...props} />
+  );
 }

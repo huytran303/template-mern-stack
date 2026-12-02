@@ -45,7 +45,11 @@ export function App() {
   const [search, setSearch] = useState("");
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 });
   // Server-side pagination: each page is its own request, sized by the select.
-  const usersQuery = useUsers(search, pagination.pageSize, pagination.pageIndex * pagination.pageSize);
+  const usersQuery = useUsers(
+    search,
+    pagination.pageSize,
+    pagination.pageIndex * pagination.pageSize,
+  );
   const createMutation = useCreateUser();
 
   // A new search means a new result set — jump back to its first page.
@@ -131,12 +135,24 @@ export function App() {
           <AppButton disabled={pending}>{t("users.add")}</AppButton>
         </form>
         {error && <p className="mt-2 text-danger-app">{error}</p>}
-        <AppSearchInput className="mt-4 w-full" placeholder={t("users.searchPlaceholder")} onSearch={onSearch} />
+        <AppSearchInput
+          className="mt-4 w-full"
+          placeholder={t("users.searchPlaceholder")}
+          onSearch={onSearch}
+        />
         <div className="mt-4 flex flex-col gap-2">
           <AppTableColumnToggle table={table} label={t("users.columnsLabel")} />
-          <AppTable table={table} loading={usersQuery.isPending} emptyMessage={search ? t("users.noResults") : t("users.noUsers")} />
+          <AppTable
+            table={table}
+            loading={usersQuery.isPending}
+            emptyMessage={search ? t("users.noResults") : t("users.noUsers")}
+          />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <AppTableLimitSelect value={pagination.pageSize} onChange={onPageSize} label={t("users.limitLabel")} />
+            <AppTableLimitSelect
+              value={pagination.pageSize}
+              onChange={onPageSize}
+              label={t("users.limitLabel")}
+            />
             <AppPagination
               pageIndex={pagination.pageIndex}
               pageCount={table.getPageCount()}
@@ -185,9 +201,15 @@ export function App() {
         <AppCard>
           <p className="text-sm font-medium">AppToast</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <AppButton onClick={() => appToast.success(t("demo.toastSuccess"))}>{t("demo.success")}</AppButton>
-            <AppButton onClick={() => appToast.danger(t("demo.toastDanger"))}>{t("demo.danger")}</AppButton>
-            <AppButton onClick={() => appToast.warning(t("demo.toastWarning"))}>{t("demo.warning")}</AppButton>
+            <AppButton onClick={() => appToast.success(t("demo.toastSuccess"))}>
+              {t("demo.success")}
+            </AppButton>
+            <AppButton onClick={() => appToast.danger(t("demo.toastDanger"))}>
+              {t("demo.danger")}
+            </AppButton>
+            <AppButton onClick={() => appToast.warning(t("demo.toastWarning"))}>
+              {t("demo.warning")}
+            </AppButton>
           </div>
         </AppCard>
       </div>

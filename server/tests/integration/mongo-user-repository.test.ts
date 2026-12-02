@@ -37,7 +37,9 @@ describe.skipIf(!uri)("mongoUserRepository", () => {
   it("maps the unique-index violation to DomainError", async () => {
     const repo = mongoUserRepository();
     await repo.save(newUser({ email: "dup@example.com", name: "First" }));
-    await expect(repo.save(newUser({ email: "dup@example.com", name: "Dup" }))).rejects.toMatchObject({
+    await expect(
+      repo.save(newUser({ email: "dup@example.com", name: "Dup" })),
+    ).rejects.toMatchObject({
       message: "email already registered",
       kind: "conflict",
     });

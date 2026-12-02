@@ -18,8 +18,8 @@ npm run seed             # optional — demo data (3 users)
 ## Verify
 
 ```bash
-npm run fix              # eslint --fix in every workspace — run before check
-npm run check            # constitution + lint + typecheck + tests — Definition of Done
+npm run fix              # eslint --fix + prettier --write — run before check
+npm run check            # constitution + lint + format + typecheck + tests — Definition of Done
 ```
 
 ## Layout
