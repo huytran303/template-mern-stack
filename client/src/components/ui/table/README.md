@@ -1,4 +1,4 @@
 # ui/table/
 
-`AppTable` and its table-scoped sub-components (column toggle, page-size select, …).
-Anything only a table renders belongs here.
+`AppTable` và các component con chỉ dùng cho bảng (ẩn/hiện cột, chọn số dòng mỗi trang, …).
+Thứ gì chỉ bảng mới render thì đặt ở đây.

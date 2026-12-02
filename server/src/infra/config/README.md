@@ -1,4 +1,4 @@
 # infra/config/
 
-The ONLY place that reads `process.env`. Validates it with zod at boot into a typed
-`Config`; invalid env = `process.exit(1)`.
+Nơi DUY NHẤT được đọc `process.env`. Kiểm tra bằng zod lúc khởi động và trả về `Config`
+có kiểu; env sai = `process.exit(1)`.

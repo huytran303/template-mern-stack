@@ -1,3 +1,3 @@
 # ui/card/
 
-`AppCard` — surface container for grouped content.
+`AppCard` — khung chứa cho một nhóm nội dung.

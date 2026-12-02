@@ -11,7 +11,8 @@ right after the function is finished — not in a batch at the end.
 ## What stays English
 
 Only the comment text is Vietnamese. Identifiers, string literals, error messages, log
-messages, test names, commit messages, and docs files stay English (`.rules/README.md` rule 5).
+messages, test names, commit messages, and docs files stay English — except the per-folder
+`README.md` files, which are Vietnamese (`.rules/README.md` rule 5).
 
 ## Format
 

@@ -1,4 +1,4 @@
 # tests/
 
-`unit/` runs with no DB and no network; `integration/` needs a real Mongo
-(skipped without `MONGO_URI`, auto-loaded from `.env`).
+`unit/` chạy không cần DB, không cần mạng; `integration/` cần Mongo thật (bị bỏ qua khi
+thiếu `MONGO_URI`, biến này tự nạp từ `.env`).

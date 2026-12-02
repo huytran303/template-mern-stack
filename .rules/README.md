@@ -31,10 +31,11 @@ Plus the target folder's own `README.md` — see below.
    `TASKS.md` before coding (`feat-users/` is the worked example). Update `TASKS.md` as
    tasks complete.
 4. **Architecture decisions** go in `.sdd/rfcs/ADR-NNN-*.md` — write-once, never edit history.
-5. **English only** in code, docs, commits, configs, errors, and tests. One exception:
+5. **English only** in code, docs, commits, configs, errors, and tests. Two exceptions:
    **function comments are written in Vietnamese** — every function written or changed
-   gets a Vietnamese TSDoc comment per `.claude/skills/vietnamese-comments/SKILL.md`.
-   Human-reviewed.
+   gets a Vietnamese TSDoc comment per `.claude/skills/vietnamese-comments/SKILL.md` —
+   and **the per-folder `README.md` files** under `client/src/`, `server/src/`, and
+   `server/tests/` are written in Vietnamese. Human-reviewed.
 6. **Edge cases are part of the task.** Every feature or bugfix follows
    `.claude/skills/edge-cases/SKILL.md`: list the cases before coding, give each a SPEC
    line and a test (or ask the user), and put the case table in the PR. Human-reviewed.

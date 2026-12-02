@@ -1,3 +1,3 @@
 # tests/unit/
 
-No DB, no network — in-memory repos only. CI runs these in a job with no Mongo.
+Không DB, không mạng — chỉ dùng repo in-memory. CI chạy các test này trong job không có Mongo.
