@@ -53,6 +53,7 @@ Next.js/SWR; this repo uses Vite + TanStack Query).
 |---|---|
 | `vercel-react-best-practices` | React rendering/re-render/bundle performance |
 | `web-design-guidelines` | UI and accessibility review of `client/` |
+| `ui-ux-pro-max` | choosing styles, palettes, typography and UX patterns when designing or building UI in `client/` (its search script needs Python 3) |
 | `mongodb-schema-design` | designing or reviewing Mongoose schemas (embed vs reference, indexes) |
 | `edge-cases` (ours) | every feature or bugfix — mandatory, see rule 6 |
 | `vietnamese-comments` (ours) | after writing or changing any function — mandatory, see rule 5 |
@@ -61,7 +62,9 @@ Next.js/SWR; this repo uses Vite + TanStack Query).
 | `systematic-debugging` | any bug or failing test, before proposing a fix |
 
 Add one with `npx skills add <owner/repo> --skill <name> -a claude-code`, read it, and
-commit it by PR. Personal overrides go in `.claude/settings.local.json` (gitignored).
+commit it by PR. `settings.json` also enables the `ponytail` plugin (reuse what the
+codebase already has, smallest working diff). It is **required for everyone**: accept the install prompt Claude
+Code shows the first time you open the repo. Personal overrides go in `.claude/settings.local.json` (gitignored).
 
 ## Amending
 
