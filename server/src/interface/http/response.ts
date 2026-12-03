@@ -1,6 +1,10 @@
 import type { Request, Response } from "express";
 
-// Success envelope — the one shape every 2xx response goes through.
+/**
+ * Gửi success envelope — dạng duy nhất mà mọi response 2xx đi qua.
+ *
+ * `data` là `undefined` → trả về `null`.
+ */
 export function ok(res: Response, data: unknown, status = 200) {
   res.status(status).json({
     statusCode: status,
@@ -10,7 +14,11 @@ export function ok(res: Response, data: unknown, status = 200) {
   });
 }
 
-// Error envelope — the one shape every non-2xx response goes through.
+/**
+ * Gửi error envelope — dạng duy nhất mà mọi response không phải 2xx đi qua.
+ *
+ * `details` chỉ xuất hiện trong body khi được truyền vào.
+ */
 export function fail(
   res: Response,
   req: Request,

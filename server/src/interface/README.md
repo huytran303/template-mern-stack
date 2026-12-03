@@ -1,3 +1,3 @@
 # interface/
 
-Inbound adapters. Currently only `http/` (Express). Translates transport ↔ usecase calls.
+Adapter chiều vào. Hiện chỉ có `http/` (Express). Chuyển đổi giữa transport ↔ lời gọi usecase.

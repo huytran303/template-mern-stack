@@ -1,3 +1,3 @@
 # utils/
 
-Small pure helpers: `cn()` (className merge for the CSS-override pattern), `formatDate`.
+Các hàm thuần nhỏ: `cn()` (gộp className cho pattern ghi đè CSS), `formatDate`.

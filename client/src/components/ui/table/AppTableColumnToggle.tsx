@@ -7,7 +7,15 @@ interface AppTableColumnToggleProps<T extends RowData> {
   label: string;
 }
 
-export function AppTableColumnToggle<T extends RowData>({ table, label }: AppTableColumnToggleProps<T>) {
+/**
+ * Hiển thị menu thả xuống (`<details>`) để ẩn/hiện các cột cho phép ẩn của table.
+ *
+ * Nhãn mỗi cột lấy từ `header` nếu là chuỗi, nếu không thì dùng `column.id`.
+ */
+export function AppTableColumnToggle<T extends RowData>({
+  table,
+  label,
+}: AppTableColumnToggleProps<T>) {
   return (
     <details className="relative self-start">
       <summary className="list-none rounded border border-border-app px-3 py-1 text-sm text-text-app select-none [&::-webkit-details-marker]:hidden">

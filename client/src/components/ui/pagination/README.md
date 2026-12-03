@@ -1,3 +1,3 @@
 # ui/pagination/
 
-`AppPagination` — page navigation controls.
+`AppPagination` — các nút điều hướng phân trang.

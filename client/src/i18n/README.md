@@ -1,5 +1,5 @@
 # i18n/
 
-Locale strings (`en`/`vi`), split into one file per feature domain and assembled into
-`STRINGS[locale]` by `index.ts`. New feature → new domain file. Layouts must survive
-the longest of the en/vi renderings.
+Chuỗi hiển thị theo ngôn ngữ (`en`/`vi`), tách mỗi nhóm tính năng một file và được
+`index.ts` gộp vào `resources`. Tính năng mới → file mới. Bố cục phải chịu được bản dịch
+dài nhất giữa en và vi.

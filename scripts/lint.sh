@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Runs eslint for every workspace in parallel, prints colored per-workspace results.
+# Extra arguments go to eslint: `bash scripts/lint.sh --fix` (= `npm run fix`).
 cd "$(dirname "$0")/.."
 
 # Discover workspaces from package.json — a new workspace is linted without editing this script.
@@ -8,7 +9,7 @@ workspaces=$(node -p "require('./package.json').workspaces.join(' ')")
 pids=()
 names=()
 for ws in $workspaces; do
-  npm run lint -w "$ws" --if-present & pids+=($!)
+  npm run lint -w "$ws" --if-present -- "$@" & pids+=($!)
   names+=("$ws")
 done
 

@@ -23,19 +23,27 @@ import { formatDate } from "@/utils/formatDate";
 type Theme = "light" | "dark";
 
 const columnHelper = createColumnHelper<typeof appTableFeatures, User>();
-// Stable fallback — a fresh [] every render would rebuild the table's row models.
+// Giá trị dự phòng ổn định — tạo `[]` mới mỗi lần render sẽ khiến table dựng lại row model.
 const NO_USERS: User[] = [];
 
+/**
+ * Trả về theme ban đầu: lựa chọn đã lưu trong `localStorage`, nếu không có thì theo
+ * `prefers-color-scheme` của hệ điều hành.
+ */
 function initialTheme(): Theme {
   const stored = localStorage.getItem("theme");
   if (stored === "light" || stored === "dark") return stored;
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
+/**
+ * Trang chính: form thêm người dùng, bảng người dùng có tìm kiếm và phân trang phía server,
+ * công tắc theme/ngôn ngữ, và phần demo các component UI.
+ */
 export function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const { t, i18n } = useTranslation();
-  const locale = i18n.language as Locale; // only ever set to "en" | "vi" (see i18n/index.ts)
+  const locale = i18n.language as Locale; // chỉ bao giờ được đặt thành "en" | "vi" (xem `i18n/index.ts`)
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -44,15 +52,20 @@ export function App() {
 
   const [search, setSearch] = useState("");
   const [pagination, setPagination] = useState<PaginationState>({ pageIndex: 0, pageSize: 5 });
-  // Server-side pagination: each page is its own request, sized by the select.
-  const usersQuery = useUsers(search, pagination.pageSize, pagination.pageIndex * pagination.pageSize);
+  // Phân trang phía server: mỗi trang là một request riêng, kích thước theo ô chọn số dòng.
+  const usersQuery = useUsers(
+    search,
+    pagination.pageSize,
+    pagination.pageIndex * pagination.pageSize,
+  );
   const createMutation = useCreateUser();
 
-  // A new search means a new result set — jump back to its first page.
+  // Tìm kiếm mới nghĩa là tập kết quả mới — quay về trang đầu.
   const onSearch = useCallback((value: string) => {
     setSearch(value);
     setPagination((p) => (p.pageIndex === 0 ? p : { ...p, pageIndex: 0 }));
   }, []);
+  // Đổi số dòng mỗi trang thì quay về trang đầu, vì `offset` cũ có thể vượt quá số trang mới.
   const onPageSize = useCallback((value: number) => {
     setPagination({ pageIndex: 0, pageSize: value });
   }, []);
@@ -63,7 +76,7 @@ export function App() {
       columnHelper.columns([
         columnHelper.accessor("name", { header: t("users.namePlaceholder") }),
         columnHelper.accessor("email", { header: t("users.emailPlaceholder") }),
-        // ISO strings sort chronologically as text, so the default sortFn is correct.
+        // Chuỗi ISO sắp xếp theo text cũng đúng thứ tự thời gian, nên `sortFn` mặc định là đúng.
         columnHelper.accessor("createdAt", {
           header: t("users.createdAtHeader"),
           cell: (info) => formatDate(info.getValue(), locale),
@@ -77,11 +90,12 @@ export function App() {
     columns,
     state: { pagination },
     onPaginationChange: setPagination,
-    // The server pages; the table only reports page count from the server's total.
+    // Server lo phân trang; table chỉ tính số trang từ `total` mà server trả về.
     manualPagination: true,
     rowCount: usersQuery.data?.total ?? 0,
   });
 
+  /** Gửi form tạo người dùng; chỉ reset form khi tạo thành công để người dùng sửa lại được nếu lỗi. */
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
@@ -131,12 +145,24 @@ export function App() {
           <AppButton disabled={pending}>{t("users.add")}</AppButton>
         </form>
         {error && <p className="mt-2 text-danger-app">{error}</p>}
-        <AppSearchInput className="mt-4 w-full" placeholder={t("users.searchPlaceholder")} onSearch={onSearch} />
+        <AppSearchInput
+          className="mt-4 w-full"
+          placeholder={t("users.searchPlaceholder")}
+          onSearch={onSearch}
+        />
         <div className="mt-4 flex flex-col gap-2">
           <AppTableColumnToggle table={table} label={t("users.columnsLabel")} />
-          <AppTable table={table} loading={usersQuery.isPending} emptyMessage={search ? t("users.noResults") : t("users.noUsers")} />
+          <AppTable
+            table={table}
+            loading={usersQuery.isPending}
+            emptyMessage={search ? t("users.noResults") : t("users.noUsers")}
+          />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <AppTableLimitSelect value={pagination.pageSize} onChange={onPageSize} label={t("users.limitLabel")} />
+            <AppTableLimitSelect
+              value={pagination.pageSize}
+              onChange={onPageSize}
+              label={t("users.limitLabel")}
+            />
             <AppPagination
               pageIndex={pagination.pageIndex}
               pageCount={table.getPageCount()}
@@ -173,7 +199,7 @@ export function App() {
         </AppCard>
         <AppCard>
           <p className="text-sm font-medium">AppSkeleton</p>
-          {/* Loading-card pattern: real AppCard frame, skeleton content sized to the future layout. */}
+          {/* Mẫu loading card: giữ khung `AppCard` thật, nội dung skeleton có kích thước theo layout sắp hiển thị. */}
           <div className="mt-2 flex items-center gap-3">
             <AppSkeleton className="size-10 rounded-full" />
             <div className="flex flex-1 flex-col gap-2">
@@ -185,9 +211,15 @@ export function App() {
         <AppCard>
           <p className="text-sm font-medium">AppToast</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <AppButton onClick={() => appToast.success(t("demo.toastSuccess"))}>{t("demo.success")}</AppButton>
-            <AppButton onClick={() => appToast.danger(t("demo.toastDanger"))}>{t("demo.danger")}</AppButton>
-            <AppButton onClick={() => appToast.warning(t("demo.toastWarning"))}>{t("demo.warning")}</AppButton>
+            <AppButton onClick={() => appToast.success(t("demo.toastSuccess"))}>
+              {t("demo.success")}
+            </AppButton>
+            <AppButton onClick={() => appToast.danger(t("demo.toastDanger"))}>
+              {t("demo.danger")}
+            </AppButton>
+            <AppButton onClick={() => appToast.warning(t("demo.toastWarning"))}>
+              {t("demo.warning")}
+            </AppButton>
           </div>
         </AppCard>
       </div>

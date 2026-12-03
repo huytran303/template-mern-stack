@@ -9,7 +9,7 @@ const stubRepo: UserRepository = {
   list: async () => ({ items: [], total: 0 }),
 };
 
-// Minimal view of Express 5's router internals — enough to enumerate mounted routes.
+// Góc nhìn tối giản vào nội bộ router của Express 5 — đủ để liệt kê các route đã mount.
 interface Layer {
   name: string;
   route?: { path: string; methods: Record<string, boolean> };
@@ -20,9 +20,9 @@ interface Layer {
 const HTTP_METHODS = ["get", "post", "put", "patch", "delete"];
 
 describe("openapi document", () => {
-  // Walks the real app's router, so adding a route without documenting it (or documenting
-  // a route that doesn't exist) fails here. Field-level drift is caught at compile time:
-  // openapi.ts's User schema `satisfies` the domain entity's wire shape.
+  // Duyệt router thật của app, nên thêm route mà không ghi tài liệu (hoặc ghi tài liệu cho route
+  // không tồn tại) sẽ fail ở đây. Lệch ở mức trường được bắt lúc compile: schema `User` trong
+  // `openapi.ts` `satisfies` dạng wire của thực thể domain.
   it("matches the routes the app actually serves", () => {
     const app = buildApp({ userRepo: stubRepo, dbReady: () => true });
     const base = openApiDocument.servers?.[0]?.url ?? "";
@@ -38,7 +38,7 @@ describe("openapi document", () => {
           }
         }
       } else if (layer.name === "router") {
-        // ponytail: handles one level of Router mounting — the app's actual shape
+        // ponytail: chỉ xử lý một cấp `Router` được mount — đúng với cấu trúc thực tế của app
         const match = layer.matchers?.[0]?.(`${base}/probe`);
         if (match && match.path === base) {
           for (const sub of layer.handle?.stack ?? []) {

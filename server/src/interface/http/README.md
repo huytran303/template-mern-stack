@@ -1,6 +1,6 @@
 # interface/http/
 
-Express adapter. Fixed wiring: `server.ts` (app), `middleware.ts` (logging + error
-mapping), `response.ts` (response contract — the ONLY place that calls `res.json()`),
-`openapi.ts` (/docs). Routes grow as one `<resource>-routes.ts` per resource, mounted
-under `/api/v1`. Translate HTTP ↔ usecase calls only; no business logic.
+Adapter Express. Phần khung cố định: `server.ts` (app), `middleware.ts` (ghi log + ánh xạ
+lỗi), `response.ts` (response contract — nơi DUY NHẤT gọi `res.json()`), `openapi.ts`
+(/docs). Route thêm dần theo từng resource, mỗi resource một file `<resource>-routes.ts`,
+gắn dưới `/api/v1`. Chỉ chuyển đổi HTTP ↔ lời gọi usecase; không chứa logic nghiệp vụ.

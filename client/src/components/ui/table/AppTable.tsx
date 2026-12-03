@@ -14,10 +14,10 @@ import {
 import { AppEmptyState } from "@/components/ui/empty-state/AppEmptyState";
 import { AppSkeleton } from "@/components/ui/skeleton/AppSkeleton";
 
-// One feature set for every App table — v9 only ships APIs for registered features,
-// so the whole ui/table/ kit (pagination, column toggle) types against this.
-// sortFns must list every fn the 'auto' resolver can pick for our columns
-// (string data → "text"/"alphanumeric"), or v9 silently falls back to sortFn_basic.
+// Một bộ feature dùng chung cho mọi App table — v9 chỉ cung cấp API cho các feature đã đăng ký,
+// nên cả bộ `ui/table/` (pagination, column toggle) đều định kiểu theo bộ này.
+// `sortFns` phải liệt kê mọi fn mà resolver 'auto' có thể chọn cho các cột của ta
+// (dữ liệu chuỗi → "text"/"alphanumeric"), nếu không v9 âm thầm quay về `sortFn_basic`.
 export const appTableFeatures = tableFeatures({
   columnVisibilityFeature,
   rowPaginationFeature,
@@ -30,12 +30,17 @@ export type AppTableFeatures = typeof appTableFeatures;
 
 interface AppTableProps<T extends RowData> {
   table: ReactTable<AppTableFeatures, T>;
-  /** Rendered inside the body when there are no rows — header stays visible. */
+  /** Hiển thị bên trong body khi không có dòng nào — header vẫn được giữ. */
   emptyMessage: string;
-  /** Initial load: renders a page of skeleton rows instead of the empty state. */
+  /** Lần tải đầu: hiển thị một trang dòng skeleton thay cho trạng thái rỗng. */
   loading?: boolean;
 }
 
+/**
+ * Hiển thị bảng TanStack Table với header bấm để sắp xếp, dòng skeleton khi đang tải và trạng thái rỗng.
+ *
+ * Số dòng skeleton bằng `pageSize` hiện tại (mặc định 5 nếu table không có state phân trang).
+ */
 export function AppTable<T extends RowData>({ table, emptyMessage, loading }: AppTableProps<T>) {
   const rows = table.getRowModel().rows;
   return (
@@ -49,7 +54,9 @@ export function AppTable<T extends RowData>({ table, emptyMessage, loading }: Ap
                 return (
                   <th
                     key={header.id}
-                    aria-sort={sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined}
+                    aria-sort={
+                      sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : undefined
+                    }
                     className="px-3 py-2 text-left font-medium text-muted-app"
                   >
                     {header.isPlaceholder ? null : header.column.getCanSort() ? (

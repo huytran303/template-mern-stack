@@ -1,3 +1,3 @@
 # infra/
 
-Outbound adapters: `config/` (env) and `db/` (Mongo). Implements domain ports.
+Adapter chiều ra: `config/` (env) và `db/` (Mongo). Hiện thực các port của domain.

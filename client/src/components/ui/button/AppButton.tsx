@@ -6,6 +6,7 @@ interface AppButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary";
 }
 
+/** Nút bấm chuẩn của app với hai biến thể `primary` và `secondary`; nhận mọi thuộc tính của `<button>`. */
 export function AppButton({ variant = "primary", className, ...props }: AppButtonProps) {
   return (
     <button

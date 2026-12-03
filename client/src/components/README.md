@@ -1,4 +1,4 @@
 # components/
 
-`ui/` atomic kit (App-prefixed), `layout/` structural shells, `custom/` cross-page
-domain components. See each folder's README.
+`ui/` là bộ component nguyên tử (tiền tố `App`), `layout/` là các khung bố cục, `custom/`
+là component nghiệp vụ dùng chung giữa nhiều trang. Xem README của từng thư mục.

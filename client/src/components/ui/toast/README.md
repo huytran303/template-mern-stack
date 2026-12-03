@@ -1,3 +1,3 @@
 # ui/toast/
 
-`AppToast` — transient notifications.
+`AppToast` — thông báo tạm thời.

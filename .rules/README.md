@@ -31,10 +31,41 @@ Plus the target folder's own `README.md` — see below.
    `TASKS.md` before coding (`feat-users/` is the worked example). Update `TASKS.md` as
    tasks complete.
 4. **Architecture decisions** go in `.sdd/rfcs/ADR-NNN-*.md` — write-once, never edit history.
-5. **English only** in code, comments, docs, commits, configs, errors, and tests.
+5. **English only** in code, docs, commits, configs, errors, and tests. Two exceptions:
+   **function comments are written in Vietnamese** — every function written or changed
+   gets a Vietnamese TSDoc comment per `.claude/skills/vietnamese-comments/SKILL.md` —
+   and **the per-folder `README.md` files** under `client/src/`, `server/src/`, and
+   `server/tests/` are written in Vietnamese. Human-reviewed.
+6. **Edge cases are part of the task.** Every feature or bugfix follows
+   `.claude/skills/edge-cases/SKILL.md`: list the cases before coding, give each a SPEC
+   line and a test (or ask the user), and put the case table in the PR. Human-reviewed.
 
 What an agent may do without asking, and what needs a human first, is in
 [backend.md §AI Agent Policy](backend.md#ai-agent-policy).
+
+## Claude Code setup
+
+Shared config is committed in `.claude/`: `settings.json` (pre-approved npm scripts, `.env`
+blocked) and `skills/` (pinned in `skills-lock.json`). Skills are reference material —
+**when a skill and `.rules/` disagree, `.rules/` wins** (e.g. the React skill mentions
+Next.js/SWR; this repo uses Vite + TanStack Query).
+
+| Skill | Use for |
+|---|---|
+| `vercel-react-best-practices` | React rendering/re-render/bundle performance |
+| `web-design-guidelines` | UI and accessibility review of `client/` |
+| `ui-ux-pro-max` | choosing styles, palettes, typography and UX patterns when designing or building UI in `client/` (its search script needs Python 3) |
+| `mongodb-schema-design` | designing or reviewing Mongoose schemas (embed vs reference, indexes) |
+| `edge-cases` (ours) | every feature or bugfix — mandatory, see rule 6 |
+| `vietnamese-comments` (ours) | after writing or changing any function — mandatory, see rule 5 |
+| `fpt-diagrams` (ours) | drawing context, use case, crow's foot ERD, main workflow and sequence diagrams in draw.io for the SRS/SDS |
+| `test-driven-development` | writing a feature or bugfix test-first |
+| `systematic-debugging` | any bug or failing test, before proposing a fix |
+
+Add one with `npx skills add <owner/repo> --skill <name> -a claude-code`, read it, and
+commit it by PR. `settings.json` also enables the `ponytail` plugin (reuse what the
+codebase already has, smallest working diff). It is **required for everyone**: accept the install prompt Claude
+Code shows the first time you open the repo. Personal overrides go in `.claude/settings.local.json` (gitignored).
 
 ## Amending
 

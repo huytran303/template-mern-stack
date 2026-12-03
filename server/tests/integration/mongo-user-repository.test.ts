@@ -1,4 +1,4 @@
-// Needs a real Mongo (docker compose up -d). Skipped when MONGO_URI is not set.
+// Cần Mongo thật (`docker compose up -d`). Bị bỏ qua khi chưa đặt `MONGO_URI`.
 import mongoose from "mongoose";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { newUser } from "../../src/domain/user.js";
@@ -11,13 +11,13 @@ const uri = process.env.MONGO_URI;
 
 describe.skipIf(!uri)("mongoUserRepository", () => {
   beforeAll(async () => {
-    // dbName override — never derive the test db by string-mangling the URI
+    // ghi đè `dbName` — không bao giờ suy ra db test bằng cách cắt ghép chuỗi URI
     await mongoose.connect(uri ?? "", { dbName: "mern-template-test" });
   });
   beforeEach(async () => {
-    // Fresh DB per test — no test may depend on what another one inserted
+    // DB sạch cho mỗi test — không test nào được phụ thuộc vào dữ liệu test khác đã chèn
     await mongoose.connection.dropDatabase();
-    await ensureUserIndexes(); // dropDatabase dropped the unique index too
+    await ensureUserIndexes(); // `dropDatabase` cũng đã xoá luôn unique index
   });
   afterAll(async () => {
     await mongoose.disconnect();
@@ -37,7 +37,9 @@ describe.skipIf(!uri)("mongoUserRepository", () => {
   it("maps the unique-index violation to DomainError", async () => {
     const repo = mongoUserRepository();
     await repo.save(newUser({ email: "dup@example.com", name: "First" }));
-    await expect(repo.save(newUser({ email: "dup@example.com", name: "Dup" }))).rejects.toMatchObject({
+    await expect(
+      repo.save(newUser({ email: "dup@example.com", name: "Dup" })),
+    ).rejects.toMatchObject({
       message: "email already registered",
       kind: "conflict",
     });

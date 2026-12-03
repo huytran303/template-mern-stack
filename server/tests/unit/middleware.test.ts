@@ -3,6 +3,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { DomainError } from "../../src/domain/errors.js";
 import { errorHandler } from "../../src/interface/http/middleware.js";
 
+/**
+ * Gọi `errorHandler` với `Response` giả và trả về status cùng body đã được ghi.
+ *
+ * @param path - `originalUrl` của request giả, xuất hiện ở trường `path` của envelope.
+ */
 function run(err: unknown, path = "/api/v1/users") {
   const out = { status: 0, body: undefined as unknown };
   const res = {

@@ -1,4 +1,5 @@
 # infra/db/
 
-Mongoose implementations of domain repository ports — one `mongo-<entity>-repository.ts`
-per port — plus DB utilities (seeding). Nothing outside `infra/` touches Mongoose.
+Hiện thực các port repository của domain bằng Mongoose — mỗi port một file
+`mongo-<entity>-repository.ts` — cùng các tiện ích DB (seed). Ngoài `infra/` không nơi
+nào đụng tới Mongoose.

@@ -2,10 +2,10 @@ import { z } from "zod";
 import { createDocument } from "zod-openapi";
 import { CreateUser, ListUsersQuery, type User as DomainUser } from "../../domain/user.js";
 
-// Wire shape of a domain type: Dates serialize to ISO strings in JSON.
+// Dạng dữ liệu trên đường truyền của một kiểu domain: `Date` được serialize thành chuỗi ISO trong JSON.
 type Wire<T> = { [K in keyof T]: T[K] extends Date ? string : T[K] };
 
-// `satisfies` links this schema to the domain entity — adding a field to User breaks the build here.
+// `satisfies` gắn schema này với thực thể domain — thêm trường vào `User` sẽ làm build lỗi tại đây.
 const User = z.object({
   id: z.string().uuid(),
   email: z.string().email(),
@@ -25,7 +25,7 @@ const ApiError = z.object({
 });
 const Health = z.object({ ok: z.boolean() });
 
-// Success envelope every 2xx response is wrapped in — see interface/http/response.ts.
+/** Bọc schema `data` trong success envelope mà mọi response 2xx đều dùng — xem `interface/http/response.ts`. */
 function envelope<T extends z.ZodTypeAny>(data: T) {
   return z.object({
     statusCode: z.number(),

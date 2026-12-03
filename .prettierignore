@@ -1,0 +1,5 @@
+# Third-party skills are vendored as-is; lockfiles and prose are not formatted.
+.claude/skills/
+package-lock.json
+skills-lock.json
+*.md
